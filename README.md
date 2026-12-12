@@ -56,7 +56,16 @@ You need: the Apple Developer Program and a Google Play Console account (both en
 1. **Supabase**: create a project. In SQL Editor, run `supabase/migrations/20261210000000_init.sql`.
    Copy Project URL + anon key into `.env` (see `.env.example`).
 2. **Make yourself the coach**: sign up in the app once, then in Supabase SQL Editor run:
-   `update profiles set role = 'coach' where id = (select id from auth.users where email = 'YOUR EMAIL');`
+   ```sql
+   begin;
+   -- The profiles_role_guard trigger only lets service_role change roles; act as it for this transaction only.
+   select set_config('request.jwt.claims', '{"role":"service_role"}', true);
+   update public.profiles set role = 'coach'
+     where id = (select id from auth.users where email = 'YOUR EMAIL')
+     returning id, role;
+   commit;
+   ```
+   It should return one row with role `coach`. Reload the app and it opens on Clients.
 3. **Sign-in providers** (Supabase → Authentication → Providers):
    - Apple: in Apple Developer create a Sign in with Apple key (.p8), a Services ID, and enable Sign in with Apple on bundle id `pro.beestrong.app`. Add both the bundle id and Services ID as Client IDs.
    - Google: create OAuth client IDs in Google Cloud Console.
