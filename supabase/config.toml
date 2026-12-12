@@ -1,0 +1,26 @@
+# Supabase CLI project config (used by `supabase start` locally and `supabase functions deploy`).
+project_id = "beestrong"
+
+[auth]
+site_url = "https://beestrong.pro"
+additional_redirect_urls = ["beestrong://auth-callback"]
+
+[auth.external.apple]
+enabled = true
+# Comma-separated: the iOS bundle id (native sign-in) and the Services ID (Android/web OAuth).
+client_id = "env(APPLE_CLIENT_IDS)"
+secret = "env(APPLE_OAUTH_SECRET)"
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+
+[functions.apple-token]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.notify]
+verify_jwt = true
