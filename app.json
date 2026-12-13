@@ -2,6 +2,7 @@
   "expo": {
     "name": "BeeStrong",
     "slug": "beestrong",
+    "owner": "beestrongllc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -128,7 +129,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": ""
+        "projectId": "9d591012-874e-4bbc-b78c-7156857eb62c"
       }
     }
   }

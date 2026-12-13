@@ -4,14 +4,26 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://xbersdlcgtvfnvhbthwa.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhiZXJzZGxjZ3R2Zm52aGJ0aHdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzM2NTUsImV4cCI6MjExMjYwOTY1NX0.tnbBVlIkQN-An2UtX1QD_b7bywzsRCmzjgnJrUeHbdo"
+      }
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
       "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal"
+      "extends": "base",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
     },
     "production": {
+      "extends": "base",
       "autoIncrement": true
     }
   },
